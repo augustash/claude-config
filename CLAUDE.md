@@ -226,7 +226,7 @@ no more. Open the file the moment a line looks relevant; that's the whole design
 - [Neo's metatag defaults leave the social tags unresolvable](memory/augustash/neo-metatag-description-slogan.md) — a share card titled with a heading from mid-page, one meta description site-wide, or none; also before setting a site slogan
 - [neo_modal focus on close, and why not inert](memory/augustash/neo-modal-no-inert.md) — closing a neo modal drops focus on <body>; also before making a page inert to trap focus
 - [neo_icon renders an empty span for a style-prefixed id](memory/augustash/neo-icon-id-prefix.md) — an icon silently renders empty; also before pasting what `neoi-list` prints
-- [drupal_cache_protection](memory/augustash/drupal_cache_protection.md) — tracking-param strip/redirect, plus the facets, search, node_access and empty-listing submodules; also before acting on a listing report, when its robots rules are missing from robots.txt, or a custom f[] param 400s
+- [drupal_cache_protection](memory/augustash/drupal_cache_protection.md) — tracking params, facet/search crawl guards, listing reports; also its robots rules missing, or a custom f[] param 400s
 - [recently_read (augustash fork)](memory/augustash/recently-read.md) — a fork we own; never re-sync with upstream, the divergence is the point
 - [A carried fix that conflicts may be obsolete](memory/augustash/carried-fix-obsolete-check.md) — before resolving a merge conflict on a local fix carried against a fast-moving upstream, or rebasing one forward
 - [Internal package distribution](memory/augustash/internal-package-distribution.md) — before committing any `.claude/skills` copy, or when a Pantheon build fails on a modified `.claude/skills/**`; also the dirty-vendor trap
@@ -358,7 +358,7 @@ what Claude Code actually loads for discovery, so keep it sharp there.
 
 - [accessibility-audit](skills/accessibility-audit/SKILL.md) — testing a site's accessibility and writing a defensible record: an ADA demand letter, a compliance question, or a pre-launch check; also the quarterly POM+ scan
 - [accessibility-compliance](skills/accessibility-compliance/SKILL.md) — a client's accessibility standing or plan is being reported: what the law asks of this site, all 50 criteria, ranking, and their "Your requirements" page
-- [ai-visibility](skills/ai-visibility/SKILL.md) — tracking whether a brand shows up in ChatGPT, Gemini, Copilot or Perplexity answers, running a weekly round, or deciding what to change to appear; also counting the visitors those answers send
+- [ai-visibility](skills/ai-visibility/SKILL.md) — whether a brand appears in ChatGPT, Gemini, Copilot or Perplexity answers, the weekly round, and the visitors they send
 - [brand-lab](skills/brand-lab/SKILL.md) — designing a logo, mark, crest, monogram or wordmark, or choosing a brand typeface, as a live vector lab the owner steers by eye
 - [client-proposal-review](skills/client-proposal-review/SKILL.md) — a client hands over a set of decisions (a menu, a design round, a feature list) and some of it would make the site worse
 - [client-report](skills/client-report/SKILL.md) — writing any client doc: a pitch, an audit, a request response, the monthly maintenance record or a completed-work list of a block's hours; owns the doc design system
@@ -367,9 +367,9 @@ what Claude Code actually loads for discovery, so keep it sharp there.
 - [content-seo-review](skills/content-seo-review/SKILL.md) — a page's copy has to be found: headings that match their sections, sections that quote alone, the searcher's words; judged by ai-visibility's per-page citations
 - [drupal-11-upgrade](skills/drupal-11-upgrade/SKILL.md) — running a D10→D11 upgrade on Pantheon, built around the failures that report success
 - [firefox-devtools](skills/firefox-devtools/SKILL.md) — driving a real Firefox from Claude: console, network, DOM, logpoints and profiling on a running site, for Firefox-specific bugs or devs who prefer its DevTools to Chrome's
-- [log-audit](skills/log-audit/SKILL.md) — auditing site traffic: an integration broke, a client reports errors from a system you can't see, or a dev drops a log export for a health-and-security sweep; also sizing a facet-crawler challenge threshold
+- [log-audit](skills/log-audit/SKILL.md) — a broken integration, errors from a system you can't see, a log export to sweep; also sizing a facet-crawler threshold
 - [memory-management](skills/memory-management/SKILL.md) — writing, curating, or auditing a memory: qualification, tier, index-entry form, and the commit steps
 - [pom-plus](skills/pom-plus/SKILL.md) — an update round for a POM+ client: the per-round log, performance, bot and search passes, and the quarterly accessibility scan
-- [product-cutout](skills/product-cutout/SKILL.md) — cutting products out of their photos in batches (folders or a Dropbox of product folders) on macOS, and rebuilding bad edges from measured structure; also a cutout with a border, rim, missing part or bad edge
+- [product-cutout](skills/product-cutout/SKILL.md) — batch product cutouts on macOS from folders or a Dropbox; also a cutout with a border, rim, missing part or bad edge
 - [site-chat](skills/site-chat/SKILL.md) — building or extending an AI chat that answers from a client's own pages and data and brings qualified readers to an advisor, live or as a lead
 - [site-update](skills/site-update/SKILL.md) — a dependency round on a site (Drupal or WordPress); owns patch triage, so also when a patch fails to apply or an edited one seems ignored; and after upgrading ddev
