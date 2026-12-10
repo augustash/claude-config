@@ -23,6 +23,15 @@ each do one thing far faster than one diff they have to take apart.
 
 ## Granularity is the actual rule
 
+**Iterating on one idea is one commit, made when the idea is done.** A review session (a
+client doc refined through twenty notes, or a skill sharpened as each note lands) is one
+idea, however many edits it takes. Don't commit, push and bump per note. Collect the edits,
+commit once the doc or skill is settled, and push claude-config once for the whole session.
+On cal (2026-10-19) every review note became its own claude-config push and project bump:
+53 unpushed commits for four ideas, folded back before the push. Kaza: *"Commits should only
+be done if its something we may want to revert to."* An in-progress state nobody would
+revert to isn't a commit.
+
 **One commit is one idea — the unit you would want to revert as a whole.** Don't split one idea
 across several commits, and don't combine unrelated ones. Keep the message concise: subject plus
 a tight *why*; the diagnosis belongs in the PR, not the commit (see [[commit-messages]]).
