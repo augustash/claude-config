@@ -674,6 +674,17 @@ as before"*) and for what is still open (Next, Held). Kaza caught *is* on atr 20
 imply it's been completed. When the client reads this, we'll have already pushed the
 changes."*
 
+**What changed since the last round was most likely us, so say so.** Rounds run one after
+another, and we did the last one, so a change the logs, the git history or the site show since
+then is very likely our own work: a protection switched on, a fix to the structured data, a
+setting changed. Write it as ours (*"the bot protection we turned on at your host in
+October"*, *"in November we corrected…"*), not as something the host did or something that
+just became true. Confirm from the round record or git history (`git log --since`) when you
+can, and ask when it's genuinely unclear. On cal 2026.12 the draft said the host turned on bot
+protection, while the October record showed our team had, and called November's schema fix a
+change with no author. Kaza: *"when things were done last month/update, it was very likely
+us. So the context should reflect that."*
+
 The record ends where its content does: no closing stamp, no sign-off
 paragraph. One short send-off line is allowed: centred, bold, a step below the
 section headings, directly above the studio mark. It works when a Horizon has
