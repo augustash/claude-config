@@ -1297,6 +1297,13 @@ larger than the site codes: a long client name is abbreviated to its initials pl
 (*MAC Portfolio*, Kaza, MAC 2026.12); `--label` overrides it. Rebuilt on the MAC 2026.12 round after the
 October tool (which rescoped every site's CSS into one page) was lost uncommitted.
 
+**Send the combined file zipped.** Zendesk's uploads pass through Cloudflare, and its firewall
+refuses the combined file with a 403: a page carrying whole pages, each with its own scripts,
+matches its cross-site-scripting rules. The upload fails with no useful message, while
+single-site records attach fine. A zip of the HTML (about 200 KB) goes through, and the client
+opens the page inside unchanged. When the dev signs it off, put both on the Desktop. It caught
+MAC 2026.12 twice, the second time because the first fix was never written down.
+
 
 The standing parts our docs are built from. Each one was settled through review, so
 reach for these before inventing a new device, and extend this list when a new one
