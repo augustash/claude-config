@@ -64,6 +64,7 @@ no more. Open the file the moment a line looks relevant; that's the whole design
 - [Content width follows Apple](memory/preferences/content-width-apple.md) — "what's our content width?", or before capping a text column or a gallery/hero photo
 - [Design around sidebars](memory/preferences/design-around-sidebars.md) — before laying out a detail page or any two-column page with a narrow info column; Kaza's lean
 - [Buttons catch the light on hover](memory/preferences/button-light-hover.md) — before styling any button's hover or focus state, or reaching for an underline or darken; Kaza's lean
+- [Unknown placement means a component](memory/preferences/unknown-placement-is-a-component.md) — before wiring content into a fixed spot in a display when the spec doesn't pin where it goes
 - [Tables sidescroll, never restack into records](memory/preferences/table-sidescroll-default.md) — reach for a scroll cue, not a mobile card layout, whenever a table meets a narrow screen
 - [Sidescroll dead zones](memory/preferences/sidescroll-dead-zones.md) — a strip that scrolls over its middle but not its edges, or won't drag; also: never hijack a plain vertical wheel
 - [Comment style](memory/preferences/comments.md) — concise; explain the WHY, skip the obvious
