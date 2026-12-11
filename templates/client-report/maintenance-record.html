@@ -87,7 +87,8 @@ p{max-width:46em;margin:0 0 1em}
 .save.dirty{background:var(--attention);color:#2b2200}
 
 /* Sections. The space above a heading never changes, so toggling never moves it. */
-section{padding:28px 0 0;scroll-margin-top:8px}
+/* A jump lands the heading just below the sticky nav; --nav-h is its measured height. */
+section{padding:28px 0 0;scroll-margin-top:var(--nav-h,60px)}
 section:has(> h2 .toggle[aria-expanded="true"]){padding-bottom:32px}
 .sec-body{margin-left:calc(var(--indent) * 1.5)}
 h2{display:flex;align-items:center;gap:var(--bm-gap);margin:0 0 18px;font-size:26px;line-height:1.2;font-weight:800;letter-spacing:-.01em;color:var(--deep)}
@@ -101,7 +102,7 @@ h2 .toggle:focus-visible{outline:3px solid var(--focus);outline-offset:4px}
 @media (prefers-reduced-motion:reduce){.chev{transition:none}}
 /* A description line hugs its heading, and stays visible when the section closes. */
 section > .desc{margin:-16px 0 18px var(--indent);color:var(--muted);font-size:15px;line-height:1.3;max-width:46em}
-.sec-body [id]{scroll-margin-top:76px}
+.sec-body [id]{scroll-margin-top:calc(var(--nav-h,60px) + 16px)}
 
 /* Updated: the version table. */
 .tablewrap{margin-right:var(--indent);overflow-x:auto}
@@ -441,6 +442,9 @@ dialog.note button{padding:8px 20px;border:0;border-radius:999px;background:var(
    The markup ships open so the doc reads in full without script. */
 (function(){
   var nav=document.querySelector('.nav'),sentinel=document.querySelector('.sentinel');
+  // Every in-page jump clears the nav by its real height, which changes when it wraps on a phone.
+  function navH(){document.documentElement.style.setProperty('--nav-h',nav.offsetHeight+'px');}
+  navH();window.addEventListener('resize',navH);
   var toggles=[].slice.call(document.querySelectorAll('h2 .toggle'));
   function setOpen(btn,open){
     btn.setAttribute('aria-expanded',open);

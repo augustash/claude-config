@@ -611,10 +611,13 @@ session (Kaza, sisal 2026-11-03).
    the pass found and what we did in the round. **Keep it terse**: the problem in one
    plain sentence, then a short line that turns it to action (Kaza: *"HubSpot emails are
    bypassing cache, instead of respecting it. Lets fix it."*). Vary that line from heading
-   to heading ("Let's change that.", "That's a quick fix."); the same phrase under every
-   heading reads as a template (Kaza). Explanation belongs on the item in *Next*,
+   to heading ("Let's change that.", "Let's close them."), and leave it off where the
+   problem already says it; the same phrase under every heading reads as a template
+   (Kaza). Explanation belongs on the item in *Next*,
    not here. Work already done gets a clause, not a paragraph. The section ends in one centred **Fix**
-   button that opens *Next*; a Fix per heading read as duplicates (Kaza). *Accessibility* says what was
+   button that opens *Next*; a Fix per heading read as duplicates (Kaza). Centre it on
+   the page, not the indented body: it stays inside `.sec-body` so it hides with the
+   section, with a negative left margin equal to the indent to escape it. *Accessibility* says what was
    tested and what already works, then shows the whole path to the client's requirement
    (accessibility-compliance §7); our pacing notes stay in the project's
    `.claude/memory/accessibility-plan.md`.
@@ -624,8 +627,11 @@ session (Kaza, sisal 2026-11-03).
 5. **Next**: where the action is (Kaza, cal 2026-10-19). Work from the ordinary POM
    round comes first, Urgent first and then by importance. Then come the POM+ headings
    that have work, mirrored from *POM+* in the same order, each holding its own items
-   (a `.next-group`). A group's items are indented under its heading by the same
-   indent the sections use, and the groups sit well apart (cal: 43px, 25% up on the first
+   (a `.next-group`). **One indent step, everywhere** (Kaza): anything under a heading
+   sits half an indent in from that heading's text, at every level, so a main
+   heading's content and subheadings step in once and a subheading's content steps in
+   again by the same amount. A section's description line belongs to its heading and
+   stays aligned with the heading text. The groups sit well apart (cal: 43px, 25% up on the first
    draft) so each heading reads as its own block (Kaza). Findings live in POM+ and
    actions live in Next, so the two never repeat each other, and a pass with nothing to
    act on (a quiet bot month) gets no Next heading. Only when something is actually
@@ -667,6 +673,17 @@ nothing. Present tense stays for what is still true on their site (*"certificate
 as before"*) and for what is still open (Next, Held). Kaza caught *is* on atr 2026.10: *"to
 imply it's been completed. When the client reads this, we'll have already pushed the
 changes."*
+
+**What changed since the last round was most likely us, so say so.** Rounds run one after
+another, and we did the last one, so a change the logs, the git history or the site show since
+then is very likely our own work: a protection switched on, a fix to the structured data, a
+setting changed. Write it as ours (*"the bot protection we turned on at your host in
+October"*, *"in November we corrected…"*), not as something the host did or something that
+just became true. Confirm from the round record or git history (`git log --since`) when you
+can, and ask when it's genuinely unclear. On cal 2026.12 the draft said the host turned on bot
+protection, while the October record showed our team had, and called November's schema fix a
+change with no author. Kaza: *"when things were done last month/update, it was very likely
+us. So the context should reflect that."*
 
 The record ends where its content does: no closing stamp, no sign-off
 paragraph. One short send-off line is allowed: centred, bold, a step below the
@@ -1131,9 +1148,12 @@ title block and lists them:
 - Mark the active section with `IntersectionObserver` and hide the nav in print.
 - Use an opaque ground: a translucent bar shifts colour as it passes over
   differently-coloured sections.
-- Give sections a *small* `scroll-margin-top` (about 8px). Their own top padding
-  already clears the heading, and a large margin shows the tail of the previous
-  section under the nav after a jump.
+- Offset every jump by the nav's own height: `scroll-margin-top: var(--nav-h)`, with
+  `--nav-h` set from `nav.offsetHeight` on load and resize, since the nav wraps on a
+  phone. The heading then lands just under the nav, the section's own top padding
+  being the gap. The earlier rule, an 8px margin trusting that padding to clear the
+  nav, left every heading behind a 58px bar (Kaza, mhs 2026-12-07: *"scroll to be
+  negative the nav height"*).
 - Centre the items on desktop; left-align on a phone, where the list scrolls sideways
   and keeps the active item in view.
 - No bottom border at rest. The hairline appears only once the nav is stuck, toggled
@@ -1277,6 +1297,13 @@ larger than the site codes: a long client name is abbreviated to its initials pl
 (*MAC Portfolio*, Kaza, MAC 2026.12); `--label` overrides it. Rebuilt on the MAC 2026.12 round after the
 October tool (which rescoped every site's CSS into one page) was lost uncommitted.
 
+**Send the combined file zipped.** Zendesk's uploads pass through Cloudflare, and its firewall
+refuses the combined file with a 403: a page carrying whole pages, each with its own scripts,
+matches its cross-site-scripting rules. The upload fails with no useful message, while
+single-site records attach fine. A zip of the HTML (about 200 KB) goes through, and the client
+opens the page inside unchanged. When the dev signs it off, put both on the Desktop. It caught
+MAC 2026.12 twice, the second time because the first fix was never written down.
+
 
 The standing parts our docs are built from. Each one was settled through review, so
 reach for these before inventing a new device, and extend this list when a new one
@@ -1349,6 +1376,8 @@ anything with neither (a task for the client's own team) is not.
   tint read as already approved, though it was still asking (Kaza, md 2026-10-30). Give
   an awaiting item an amber tint, tag and **?** (md: `#fff7e0` panel, `#b77d00` tag and
   glyph), so the only green on the page is work the client said yes to, plus billed work.
+- **The whole item is the click target** (Kaza), not just the ?: anywhere on it toggles
+  approval, except links, controls and a click that ends a text selection.
 - A large plain **?** in the item's top-right corner, grey, with no circle or border
   behind it (Kaza), `title` "Approve this work". The approved checkmark matches it:
   plain, same size, in the brand green. Keep a ~40px click area around the glyph. Clicking it
@@ -1425,9 +1454,16 @@ anything with neither (a task for the client's own team) is not.
   with `document.write` and check the drawn elements count the same as a fresh load.
 - **The client's own tasks get a done toggle instead** (Kaza, cal 2026-10-19). A list
   they work through themselves, like cal's 37 listings to check, isn't approvable work,
-  but they should be able to tick it off. Each entry is a small card with a red **×**
-  in its corner on a red tint; clicking marks it done, turning the × into a check and
-  the tint to green, and clicking again reverts it. It's stored as `data-done`, counts
+  but they should be able to tick it off. Each entry is a small borderless card with even
+  padding (cal: 14px all round) on a tint strong enough to read without a border (cal: red
+  at 15%, done-green at 22%). Its link has no underline (underline on hover only), with a
+  plain red **×** tucked into its corner, styled like the approval marks but smaller,
+  with no circle (Kaza). Use the typed "×" character at regular weight, not a drawn
+  icon (a stroked SVG cross looked broken) and not bold (thirty-seven bold red marks
+  carry far too much eye weight). The check matches it with a light stroke. Clicking marks it done, swapping the × for a plain green check and the
+  tint to green, and clicking again reverts it. The whole card is the target, except
+  the link, which still opens the item; a click that ends a text selection doesn't
+  toggle (Kaza). It's stored as `data-done`, counts
   toward Save's unsaved state, and doesn't trigger the approval note.
 - Print shows only the approved checks.
 - The template carries this, tested through a full save-and-reopen round trip.

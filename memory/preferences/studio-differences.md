@@ -23,3 +23,4 @@ here when a step depends on the studio.
 | Accessibility tracker | [pom/accessibility.json](../pom/accessibility.json) | [ashenrayne/accessibility.json](../ashenrayne/accessibility.json) |
 | Docs | Attached | Hosted on Drupal sites: [ashenrayne/doc-hosting.md](../ashenrayne/doc-hosting.md) |
 | Test tag | `aai` | `ar` ([test-tags](../drupal/test-tags.md)) |
+| Voice in proposals and docs | *we*, the studio | *I*: one person writes it (Kaza, Overton proposal 2026-12-07: the doc said *we*, he wants *I*). A *we* that means the reader and us together stays |

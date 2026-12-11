@@ -39,6 +39,9 @@ the proxy. So, on any newly proxied Pantheon site:
 
 Update this note with the outcome once one is observed (cal's cert: Jan 12 2027).
 
+On Pantheon's next-gen (Cloudflare) GCDN behind O2O, the origin cert renews via a delegated
+`_acme-challenge` CNAME instead, which should retire this risk. See [[pantheon-nextgen-gcdn]].
+
 ## Rules on a grey-clouded zone do nothing
 
 A zone can hold a full set of custom rules while its records are DNS-only, and none of them

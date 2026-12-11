@@ -134,6 +134,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   every round; also sitemap links on http, on a host that redirects, or on http://default
 - **Turnstile replaces antibot** — `vendor/augustash/claude-config/memory/standards/turnstile-replaces-antibot.md`  
   every round on a site with Turnstile; also antibot still installed, or a form left with no challenge
+- **Quicklink throttle** — `vendor/augustash/claude-config/memory/standards/quicklink-throttle.md`  
+  every round on a site with drupal/quicklink; also workers maxing out in bursts from one visitor
 
 ## Accessibility
 
@@ -163,6 +165,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   a cron-job.org job gets 403, or a site's external cron silently stopped; also before adding a geo rule
 - **A Pantheon site's own loopback arrives through Cloudflare** — `vendor/augustash/claude-config/memory/cloudflare/pantheon-loopback-through-cloudflare.md`  
   before challenging or blocking a cloud ASN (Google Cloud, Azure) on a Pantheon site; also Action Scheduler quietly backing up
+- **Pantheon's next-gen GCDN is Cloudflare** — `vendor/augustash/claude-config/memory/cloudflare/pantheon-nextgen-gcdn.md`  
+  a Pantheon site moving off Fastly, an integration newly challenged or 403'd, or keeping our zone in front (O2O)
 - **Proxying a Pantheon site through Cloudflare** — `vendor/augustash/claude-config/memory/cloudflare/proxying-pantheon-ssl-mode.md`  
   before orange-clouding a Pantheon domain; a 301 to the identical URL; or trusting a rule on a zone that may be DNS-only
 
@@ -214,6 +218,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   an item saved to index at once stays pending till cron, with isCleanUrl() given null in the PHP log
 - **An autocomplete endpoint is a PHP worker per keystroke** — `vendor/augustash/claude-config/memory/drupal/autocomplete-per-keystroke.md`  
   building or reviewing an as-you-type search box, or worker saturation traced to a suggest URL
+- **Quicklink at its defaults is a burst of renders per visitor** — `vendor/augustash/claude-config/memory/drupal/quicklink-unthrottled-prefetch.md`  
+  workers max out in bursts from one real visitor on a listing after the bots are gone; also any site with drupal/quicklink
 - **On a login-walled site every probe is a full render** — `vendor/augustash/claude-config/memory/drupal/login-wall-scanner-probes.md`  
   a log sweep finds no 404s on a site behind anonymous_redirect; also before testing a probe block on ddev
 - **Search API / Solr convention** — `vendor/augustash/claude-config/memory/drupal/search-api-solr-convention.md`  

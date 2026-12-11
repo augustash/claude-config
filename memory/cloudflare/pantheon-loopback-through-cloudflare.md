@@ -40,6 +40,9 @@ two of them: ~800 calls over four months, only a handful a day, so a challenged 
 days to notice. Verified the next day: self-calls still 200, scanner 404 bursts and `max_children`
 hits gone.
 
+Observed on Pantheon's Fastly edge; re-verify after a site moves to the next-gen GCDN
+([[pantheon-nextgen-gcdn]]).
+
 Related: [[proxying-pantheon-ssl-mode]], [[waf-rule-tool]], [[login-wall-scanner-probes]].
 
 The same self-calls also cost PHP workers even with no rule in the way — see

@@ -35,6 +35,8 @@ thinking about certificates.
 **Not at risk:** the CDN terminates TLS and issues its own cert via DNS-based DCV. On a
 Cloudflare-proxied zone the edge cert is Cloudflare's (issued by Google Trust Services) and
 validated through DNS Cloudflare already controls — no HTTP challenge crosses the WAF.
+The same likely holds for a Pantheon site on the next-gen GCDN via O2O (DCV-delegated
+`_acme-challenge` CNAME), pending one observed renewal — see [[pantheon-nextgen-gcdn]].
 
 **Check which you are before assuming either.** DNS is the tell:
 
