@@ -16,6 +16,13 @@ complete save emails support@ashenrayne.com.
 - Add: `cat doc.html | drush ar-docs:add <slug> - --recipient=<name> --uri=<public address>`
 - Read the answers: `ar-docs:answers` or `ar-docs:render`.
 
+- **Collecting a credential** (an API secret, a password): mark the field `data-sealed`. Since
+  1.0.5 its answer is stored only as ciphertext sealed to the studio key, never sent back to
+  the page, and opened on our own machine with `bin/unseal.php` (key at
+  `~/.config/ashenrayne/ar-docs-seal.key`). Never collect one in a plain field: answers sit
+  readable in the live database, its backups and every dev pull. First use: DMX's SharePoint
+  client secret (md, 2026-12-11).
+
 It needs nothing from the doc. The answers are already in its markup, which is why that
 client-report convention matters. A one-person doc says "your", not the recipient's name.
 

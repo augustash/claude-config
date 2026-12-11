@@ -361,7 +361,7 @@ These files are authoritative and kept current by the team. Prefer conventions h
 - **AshenRayne sites** — `vendor/augustash/claude-config/memory/ashenrayne/sites.md`  
   at the start of a round on an AshenRayne site; which sites they are and the few things that differ from August Ash
 - **AshenRayne hosts its docs** — `vendor/augustash/claude-config/memory/ashenrayne/doc-hosting.md`  
-  sending a client doc on an AshenRayne Drupal site; the ar_docs commands
+  sending a client doc on an AshenRayne Drupal site, or collecting a credential through one; the ar_docs commands
 
 ## Augustash internal modules
 
