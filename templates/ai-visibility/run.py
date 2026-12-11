@@ -9,6 +9,7 @@ reports per-segment rates against the previous round. See skills/ai-visibility/S
   run.py rescore --dir ...    # re-score saved answers after changing brand/competitor patterns
   run.py ingest --dir ... --engine copilot --query-id t01 --run 1 --text-file answer.txt [--url U ...]
   run.py report --dir ... [--file results/2026-10-28.jsonl] [--against results/2026-10-21.jsonl]
+  run.py spend  --dir ... [--month 2026-12]   # monthly cost per engine, for billing the client
 
 Keys come from $AI_VISIBILITY_KEYS, else ~/.config/ai-visibility/<site>.env (site = "site" in
 queries.json), else ~/.config/ai-visibility/keys.env. KEY=value lines. One key per client per
@@ -32,6 +33,19 @@ from pathlib import Path
 from urllib.parse import urlparse
 
 KEYS_DIR = Path("~/.config/ai-visibility").expanduser()
+
+# Dated rate cards, keyed by model prefix: USD per 1M input/output tokens, per billed search,
+# and the monthly free-search allowance. A card applies from its date, so a price change
+# never reprices a month already billed. Engines that report their own cost (Perplexity) use
+# that. Override per site with engines.<e>.pricing (a list of cards) in queries.json.
+# Aggregator figures, 2026-12-11 — confirm on the provider's page when you add a card.
+PRICING = {
+    "gpt-5.4-mini": [{"from": "2026-01-01", "in": 0.75, "out": 4.50, "search": 0.010}],
+    # Grounding: 5,000 searches a month free across Gemini 3.x, then $14 per 1,000.
+    "gemini-3.8-flash": [
+        {"from": "2026-01-01", "in": 0.75, "out": 3.75, "search": 0.014, "free_searches": 5000},
+        {"from": "2027-01-01", "in": 1.50, "out": 7.50, "search": 0.014, "free_searches": 5000}],
+}
 
 
 def keys_file(site):
@@ -83,16 +97,19 @@ def post(url, body, headers, timeout=300, attempts=4):
             raise RuntimeError(f"network: {e}") from None
 
 
-# --- Engines. Each returns {text, urls, searches, model, tokens}. ---
+# --- Engines. Each returns {text, urls, searches, model, tokens, tokens_in, tokens_out,
+# search_calls}: tokens split in/out because they bill at different rates, and the billed
+# search count, which isn't always len(searches). ---
 
 def ask_openai(cfg, keys, q):
     # Responses API with the hosted web_search tool: the same retrieval ChatGPT search uses.
     body = {"model": cfg["model"], "input": q,
             "tools": [{"type": "web_search", "user_location": {"type": "approximate", "country": cfg.get("country", "US")}}]}
     d = post("https://api.openai.com/v1/responses", body, {"Authorization": f"Bearer {keys['OPENAI_API_KEY']}"})
-    text, urls, searches = "", [], []
+    text, urls, searches, calls = "", [], [], 0
     for o in d.get("output", []):
         if o.get("type") == "web_search_call":
+            calls += 1  # billed per call, query or not
             s = (o.get("action") or {}).get("query")
             if s:
                 searches.append(s)
@@ -100,8 +117,10 @@ def ask_openai(cfg, keys, q):
             for c in o.get("content", []):
                 text += c.get("text", "")
                 urls += [a["url"] for a in c.get("annotations", []) if a.get("type") == "url_citation"]
+    u = d.get("usage") or {}
     return {"text": text, "urls": urls, "searches": searches, "model": d.get("model"),
-            "tokens": (d.get("usage") or {}).get("total_tokens")}
+            "tokens": u.get("total_tokens"), "tokens_in": u.get("input_tokens"),
+            "tokens_out": u.get("output_tokens"), "search_calls": calls}
 
 
 def ask_gemini(cfg, keys, q):
@@ -119,8 +138,14 @@ def ask_gemini(cfg, keys, q):
     g = c.get("groundingMetadata") or {}
     # Grounding URLs are vertexaisearch redirects; the chunk title carries the real domain.
     urls = [ch["web"].get("title", "") for ch in g.get("groundingChunks", []) if ch.get("web")]
-    return {"text": text, "urls": urls, "searches": g.get("webSearchQueries", []),
-            "model": d.get("modelVersion"), "tokens": (d.get("usageMetadata") or {}).get("totalTokenCount")}
+    u = d.get("usageMetadata") or {}
+    searches = g.get("webSearchQueries", [])
+    # Thinking bills as output; the grounding results fed back in bill as input.
+    return {"text": text, "urls": urls, "searches": searches, "model": d.get("modelVersion"),
+            "tokens": u.get("totalTokenCount"),
+            "tokens_in": u.get("promptTokenCount", 0) + u.get("toolUsePromptTokenCount", 0),
+            "tokens_out": u.get("candidatesTokenCount", 0) + u.get("thoughtsTokenCount", 0),
+            "search_calls": len(searches)}
 
 
 def ask_perplexity(cfg, keys, q):
@@ -141,7 +166,9 @@ def ask_perplexity(cfg, keys, q):
             text += "".join(c.get("text", "") for c in o.get("content", []))
     u = d.get("usage") or {}
     return {"text": text, "urls": urls, "searches": searches, "model": d.get("model"),
-            "tokens": u.get("total_tokens"), "cost_usd": (u.get("cost") or {}).get("total_cost")}
+            "tokens": u.get("total_tokens"), "tokens_in": u.get("input_tokens"),
+            "tokens_out": u.get("output_tokens"), "search_calls": len(searches),
+            "cost_usd": (u.get("cost") or {}).get("total_cost")}
 
 
 ENGINES = {"openai": (ask_openai, "OPENAI_API_KEY"),
@@ -396,13 +423,88 @@ def cmd_report(a):
         allx = s[(seg, "ALL")]
         lines += ["", "Competitors named: " + ", ".join(f"{b} {c}" for b, c in allx["competitors"].most_common(8)),
                   "", "Top cited domains: " + ", ".join(f"{dm} {c}" for dm, c in allx["domains"].most_common(12)), ""]
-    lines += ["## Usage", "", "Tokens by engine (bill from these at each provider's current rate; "
-              "OpenAI also charges per web search call): " + (", ".join(f"{e} {n:,}" for e, n in tok.items()) or "none"),
+    lines += ["## Usage", "", "Tokens by engine (`run.py spend` prices them by month for billing): " + (", ".join(f"{e} {n:,}" for e, n in tok.items()) or "none"),
               "", "Reported cost (engines that return one): " + (", ".join(f"{e} ${c:.2f}" for e, c in usd.items()) or "none"), ""]
     report = "\n".join(lines)
     (d / "reports").mkdir(exist_ok=True)
     (d / "reports" / f"{cur.stem}.md").write_text(report + "\n")
     print(report)
+
+
+def rate_card(cfg, engine, model, date):
+    cards = cfg["engines"].get(engine, {}).get("pricing")
+    if not cards:
+        cards = next((c for pre, c in PRICING.items() if (model or "").startswith(pre)), None)
+    live = [c for c in (cards or []) if c["from"] <= date]
+    return max(live, key=lambda c: c["from"]) if live else None
+
+
+def cmd_spend(a):
+    """What the API engines cost, per calendar month, so testing can be billed to the client.
+
+    Exact where the engine reports its cost, priced from the rate card in effect on the day
+    otherwise. Rows from before tokens were split in/out can only be bracketed: all tokens at
+    the input rate, then all at the output rate. The provider's dashboard for the client's
+    key is the bill of record; this is the ledger to check it against.
+    """
+    d = Path(a.dir)
+    cfg, _ = load_cfg(d)
+    m = defaultdict(lambda: defaultdict(lambda: {"n": 0, "err": 0, "tok": 0, "searches": 0,
+                                                 "lo": 0.0, "hi": 0.0, "basis": set(), "card": None}))
+    for f in sorted((d / "results").glob("*.jsonl")):
+        for r in rows_of(f):
+            if r.get("source") != "api":
+                continue  # browser answers cost nothing
+            x = m[r["date"][:7]][r["engine"]]
+            if "error" in r:
+                x["err"] += 1  # a refused request isn't billed
+                continue
+            x["n"] += 1
+            x["tok"] += r.get("tokens") or 0
+            calls = r["search_calls"] if "search_calls" in r else len(r.get("searches") or [])
+            x["searches"] += calls
+            card = rate_card(cfg, r["engine"], r.get("model"), r["date"])
+            x["card"] = x["card"] or card
+            if r.get("cost_usd") is not None:
+                x["lo"] += r["cost_usd"]; x["hi"] += r["cost_usd"]; x["basis"].add("reported")
+            elif not card:
+                x["basis"].add("no rate card")
+            elif r.get("tokens_in") is not None:
+                c = (r["tokens_in"] * card["in"] + r["tokens_out"] * card["out"]) / 1e6
+                x["lo"] += c; x["hi"] += c; x["basis"].add("priced")
+            else:
+                # The saved answer is output at the least (~4 chars a token); the rest could be
+                # input or unseen reasoning, so it brackets between the two rates.
+                t = r.get("tokens") or 0
+                seen = min(t, len(r.get("text") or "") // 4)
+                x["lo"] += (seen * card["out"] + (t - seen) * card["in"]) / 1e6
+                x["hi"] += t * card["out"] / 1e6
+                x["basis"].add("bracketed")
+    lines = ["# AI visibility — testing spend", "",
+             f"Generated {dt.date.today().isoformat()} by `run.py spend`. Bill of record: each provider's "
+             "usage page for this client's key. *Bracketed* rows predate the in/out token split.", ""]
+    for month in sorted(m, reverse=True):
+        if a.month and month != a.month:
+            continue
+        lines += [f"## {month}", "", "| Engine | Answers | Refused | Tokens | Searches | Cost | Basis |",
+                  "|---|---|---|---|---|---|---|"]
+        lo_t = hi_t = 0.0
+        for e, x in sorted(m[month].items()):
+            card = x["card"]
+            if card and "reported" not in x["basis"]:
+                # The free allowance is monthly, so searches are priced on the month's total.
+                s = max(0, x["searches"] - card.get("free_searches", 0)) * card.get("search", 0)
+                x["lo"] += s; x["hi"] += s
+            lo_t += x["lo"]; hi_t += x["hi"]
+            cost = f"${x['lo']:.2f}" if abs(x["hi"] - x["lo"]) < .005 else f"${x['lo']:.2f}–{x['hi']:.2f}"
+            lines.append(f"| {e} | {x['n']} | {x['err']} | {x['tok']:,} | {x['searches']} | {cost} | "
+                         f"{', '.join(sorted(x['basis'])) or '—'} |")
+        tot = f"${lo_t:.2f}" if abs(hi_t - lo_t) < .005 else f"${lo_t:.2f}–{hi_t:.2f}"
+        lines += [f"| **Total** | | | | | **{tot}** | |", ""]
+    out = "\n".join(lines)
+    if not a.month:
+        (d / "spend.md").write_text(out + "\n")
+    print(out)
 
 
 def page_key(u, site_domains):
@@ -492,8 +594,12 @@ def main():
     g.add_argument("--against")
     g.add_argument("--path", action="append", help="only paths containing this (repeatable)")
     g.add_argument("--top", type=int, default=40)
+    sp = sub.add_parser("spend", help="monthly API cost per engine, for billing the client")
+    sp.add_argument("--dir", required=True)
+    sp.add_argument("--month", help="YYYY-MM: print just that month (spend.md is left alone)")
     a = ap.parse_args()
-    {"run": cmd_run, "rescore": cmd_rescore, "ingest": cmd_ingest, "report": cmd_report, "pages": cmd_pages}[a.cmd](a)
+    {"run": cmd_run, "rescore": cmd_rescore, "ingest": cmd_ingest, "report": cmd_report, "pages": cmd_pages,
+     "spend": cmd_spend}[a.cmd](a)
 
 
 if __name__ == "__main__":

@@ -59,8 +59,15 @@ Everything tied to a person's or client's account stays on the developer's machi
   them and never prints them. **Never ask the developer to paste a key into chat** — have them
   `open -e` the file, or use `read -s`.
 - **One key per client per provider** (OpenAI projects, Perplexity API groups, a Google Cloud
-  project per client) so each client's spend is separately billable. The report's Usage section
-  gives token totals per engine.
+  project per client) so each client's spend is separately billable. The provider's usage page
+  for that key is the bill of record.
+- **Testing is billed to the client monthly.** `run.py spend` writes `spend.md`: cost per
+  engine per calendar month. Perplexity reports its own cost; the others are priced from dated
+  rate cards (`PRICING` in run.py, or `engines.<e>.pricing` in queries.json to override, e.g.
+  $0 while a key was on a free tier). A card applies from its date, so a price change never
+  reprices a billed month; add a card, don't edit one. Rows from before 2026-12-11 have no
+  in/out token split and show as a range, so take those months off the provider dashboards.
+  Kaza (DMX, 2026-12-11).
 - **No auto-recharge anywhere.** OpenAI: auto recharge off plus a project budget. Perplexity:
   auto top-up off. Google Cloud cannot hard-cap; set budget alerts.
 - **Browser engines** (Copilot, logged-out ChatGPT) run in the `firefox-solo` profile, which
@@ -157,7 +164,11 @@ and replaces them.
 ```
 python3 vendor/augustash/claude-config/templates/ai-visibility/run.py run    --dir docs/seo/ai-visibility
 python3 vendor/augustash/claude-config/templates/ai-visibility/run.py report --dir docs/seo/ai-visibility
+python3 vendor/augustash/claude-config/templates/ai-visibility/run.py spend  --dir docs/seo/ai-visibility
 ```
+
+`spend` rebuilds `spend.md` from every round, so it's current after each one; at month end
+the month's total is what gets billed.
 
 `--limit 2 --runs 1` for a smoke test.
 
