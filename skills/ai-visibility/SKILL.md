@@ -154,6 +154,14 @@ it went from the console in 2024, and the API's `SubmitSiteMove` / `GetSiteMoves
 like a made-up method (checked 2026-11-25). There, the path-for-path 301s are the move. Bing
 matters as much as Google: ChatGPT and Copilot search through it.
 
+**When ChatGPT keeps citing the old domain while Gemini doesn't, it's Bing.** Google takes a
+Change of Address; Bing has to re-crawl each old URL to see its 301. Push the ones the answers
+cite through the Webmaster API rather than its console: `BING_WEBMASTER_API_KEY` in the site's
+env file (Settings → API access), then `GetUserSites`, and `SubmitUrlBatch`
+(`ssl.bing.com/webmaster/api.svc/json`, 10,000 URLs a day). A www URL is accepted under the
+bare-domain site. Strip `utm_` parameters first. On DMX (2026-12-14) OpenAI cited
+magnum-dimensions.com in 78% of legacy answers to Gemini's 0%; 48 cited URLs were resubmitted.
+
 **A new API account starts on its lowest rate limit.** A full round at 6 workers hit
 Perplexity's 429s on about 1 answer in 12 even with backoff. Finish it with
 `run --engines <e> --redo-errors --workers 1`, which re-asks only today's failed answers
