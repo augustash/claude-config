@@ -66,6 +66,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   before styling any button's hover or focus state, or reaching for an underline or darken; Kaza's lean
 - **Icons over words** — `vendor/augustash/claude-config/memory/preferences/icons-over-words.md`  
   before labelling a control, state or action with a word; Kaza's lean, multilingual by nature
+- **Brand colours in admin UI** — `vendor/augustash/claude-config/memory/preferences/brand-colours-in-admin-ui.md`  
+  before colouring a widget or control editors use, or reaching for the admin theme's blue
 - **Unknown placement means a component** — `vendor/augustash/claude-config/memory/preferences/unknown-placement-is-a-component.md`  
   before wiring content into a fixed spot in a display when the spec doesn't pin where it goes
 - **Tables sidescroll, never restack into records** — `vendor/augustash/claude-config/memory/preferences/table-sidescroll-default.md`  
