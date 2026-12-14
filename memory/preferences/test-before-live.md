@@ -19,6 +19,11 @@ testing, not from being able to undo.
 
 - **Test where it can be tested first:** locally, then dev or a multidev, against real data
   shapes. Only then deploy.
+- **A data migration is re-run and compared on a fresh pull of live before it ships.** The
+  pull it was built against is stale by go-live: editors keep adding and changing records,
+  and the new ones are where the unhandled shapes turn up. Compare each record before and
+  after, and read whatever the hook reports, rather than trusting a clean run. Put the step in
+  the project's go-live list when the migration lands (Kaza, MSP hours migration, 2026-12-14).
 - **Describe snapshots as records:** "the rules as they stood before", "reference". Never
   "rollback snapshot" or "fallback", in replies, memory or tool output (`cf-rules.sh` was
   reworded for this on 2026-11-25).
