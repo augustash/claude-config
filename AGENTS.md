@@ -157,6 +157,11 @@ These files are authoritative and kept current by the team. Prefer conventions h
 - **A readable PDF that search engines can't read** — `vendor/augustash/claude-config/memory/seo/pdf-vector-text-ocr.md`  
   a manual extracts only its headings, or `ocrmypdf --skip-text` succeeds and adds nothing
 
+## Css
+
+- **A resting 3D element still paints as a 3D layer** — `vendor/augustash/claude-config/memory/css/3d-transform-at-rest.md`  
+  a prism, flip card or cube face renders soft or trims a pixel off its edges at rest; transform: none didn't fix it
+
 ## Cloudflare
 
 - **WAF rules silently break SSL renewal** — `vendor/augustash/claude-config/memory/cloudflare/waf-blocks-acme-renewal.md`  

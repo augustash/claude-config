@@ -114,6 +114,10 @@ no more. Open the file the moment a line looks relevant; that's the whole design
 
 - [A readable PDF that search engines can't read](memory/seo/pdf-vector-text-ocr.md) — a manual extracts only its headings, or `ocrmypdf --skip-text` succeeds and adds nothing
 
+#### CSS
+
+- [A resting 3D element still paints as a 3D layer](memory/css/3d-transform-at-rest.md) — a prism, flip card or cube face renders soft or trims a pixel off its edges at rest; transform: none didn't fix it
+
 #### Cloudflare
 
 - [WAF rules silently break SSL renewal](memory/cloudflare/waf-blocks-acme-renewal.md) — before adding or reviewing any WAF/geo/bot rule; the site looks fine for two months, then every browser rejects it
