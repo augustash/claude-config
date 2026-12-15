@@ -161,6 +161,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
 
 - **A resting 3D element still paints as a 3D layer** — `vendor/augustash/claude-config/memory/css/3d-transform-at-rest.md`  
   a prism, flip card or cube face renders soft or trims a pixel off its edges at rest; transform: none didn't fix it
+- **A close × looks goofy unless it sits on whole pixels** — `vendor/augustash/claude-config/memory/css/close-x-whole-pixels.md`  
+  a close, clear or remove × reads thin, soft or off-centre beside other icons; also before drawing one
 
 ## Cloudflare
 
