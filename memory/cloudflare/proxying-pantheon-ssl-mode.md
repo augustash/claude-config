@@ -1,6 +1,6 @@
 ---
 name: Proxying a Pantheon site through Cloudflare — the SSL mode decides whether it stays up
-description: Orange-clouding a Pantheon domain. Flexible redirect-loops the whole site at once; Full (strict) holds only while Pantheon keeps renewing a cert it may stop renewing. Also: check the zone is proxied at all before trusting any WAF rule.
+description: Orange-clouding a Pantheon domain. Flexible redirect-loops the whole site at once; Full (strict) is right, and Pantheon does keep renewing the origin cert behind the proxy. Also: check the zone is proxied at all before trusting any WAF rule.
 metadata:
   type: reference
 ---
@@ -19,28 +19,27 @@ browser comes back through Cloudflare over HTTP again. Every URL answers `301` w
 On cal (2026-10-15) the proxy was flipped with the mode still at its default and the site was
 down until it changed. Set the mode **before** flipping the cloud, not after.
 
-## Full (strict) has a date on it
+## Full (strict) survives cert renewal
 
 Strict validates the origin cert, and the origin cert is Pantheon's Let's Encrypt one. Once DNS
 points at Cloudflare, `terminus domain:dns <site>.live` reports every record `action_required`
-("Update to required value") — harmless for serving, but Pantheon issues certs only for domains
-it can verify, so **renewal likely stops**. When that cert expires, strict refuses it and the
-site goes down, months after the change that caused it.
+("Update to required value"). That reads as "Pantheon can no longer verify the domain, so
+renewal stops, and strict takes the site down when the cert expires" — and Pantheon's docs
+neither promise nor deny renewal through the proxy.
 
-Unconfirmed either way as of writing: Pantheon's docs neither promise nor deny renewal through
-the proxy. So, on any newly proxied Pantheon site:
+**Observed: renewal continues.** cal was orange-clouded on 2026-10-15 with its origin cert
+expiring 2027-01-12; by 2026-12-15 Pantheon had issued a fresh one (Let's Encrypt YR1, expiring
+2027-03-13), verifying clean for apex and www through `openssl s_client -connect 23.185.0.2:443
+-servername <host>`. The `action_required` status is cosmetic for both serving and renewal.
 
-- Note the origin cert's `notAfter` (`openssl s_client … | openssl x509 -noout -enddate` while
-  still grey-clouded, or `terminus domain:list` + Pantheon's dashboard after).
-- ~30 days before it, check whether it moved. Renewed → nothing to do.
-- Not renewed → drop to **Full** (still encrypted, no validation). Pantheon won't accept a
-  Cloudflare Origin CA cert on standard plans, so strict can't be rescued with a different cert.
-- Keep `/.well-known/` skipped above any geo rule regardless — see [[waf-blocks-acme-renewal]].
-
-Update this note with the outcome once one is observed (cal's cert: Jan 12 2027).
+What renewal does depend on: Let's Encrypt reaching `/.well-known/acme-challenge/` through the
+zone. Keep it skipped above any geo, bot or challenge rule — see [[waf-blocks-acme-renewal]].
+If a strict site ever does start failing on an expired origin cert, drop to **Full** (encrypted,
+unvalidated) while that's fixed; Pantheon won't accept a Cloudflare Origin CA cert on standard
+plans, so strict can't be rescued with a different cert.
 
 On Pantheon's next-gen (Cloudflare) GCDN behind O2O, the origin cert renews via a delegated
-`_acme-challenge` CNAME instead, which should retire this risk. See [[pantheon-nextgen-gcdn]].
+`_acme-challenge` CNAME instead, a second route to the same result. See [[pantheon-nextgen-gcdn]].
 
 ## Rules on a grey-clouded zone do nothing
 
