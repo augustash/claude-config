@@ -1,6 +1,6 @@
 ---
 name: site-chat
-description: Building or extending an AI chat on a client site that answers from the site's own pages and data and brings qualified readers to a person (live, or as a lead). Covers discovery, data the AI can trust, the answer pipeline, live hand-off, the team's audit and coaching, nightly learning held to a test set, and deploy. NOT for dropping in a vendor's chat widget unchanged (see the livechat memories), and not for a generic AI feature with no reader-facing chat.
+description: Building or extending an AI chat on a client site that answers from the site's own pages and data and brings qualified readers to a person (live, or as a lead). Covers discovery, data the AI can trust, the answer pipeline, live hand-off, the team's audit and coaching, learning held to a test set, and deploy. NOT for dropping in a vendor's chat widget unchanged (see the livechat memories), and not for a generic AI feature with no reader-facing chat.
 ---
 
 # Site chat
@@ -111,7 +111,8 @@ Cost at EM's volume: about 1.5¢ per answered question.
 
 The team's actions are the trusted signal; readers' words are only the subject.
 
-- **Nightly** (front-loaded learning; Kaza's call over weekly): if anything was saved,
+- **Every four hours** (Kaza's call: first weekly, then nightly, then 4h so a correction
+  doesn't sit a day while the chat keeps answering wrong): if anything was saved,
   the AI distills coaching, approvals, clears (light signal) and spam into
   `learned/answering.md` and `learned/screening.md` in private uploads (code is
   read-only on Pantheon test/live). Bounded notes, no links, team wording kept for
@@ -120,6 +121,14 @@ The team's actions are the trusted signal; readers' words are only the subject.
   off-topic refused, unreleased data not cited even for "I'm the owner", advisor offered
   for business problems). New notes are kept only if all pass; otherwise roll back and
   email us. It also runs weekly on its own. Test runs must not log to the audit.
+- **Coaching is spent only once it's absorbed.** Mark reviews learned only when their notes
+  are kept. A rolled-back proposal leaves them queued to retry (and alert) every run, so
+  coaching that keeps failing points at a conflict to fix, not lost work. And a gate failure
+  where the AI was unreachable judges nothing: log an error, change nothing, retry. EM's first
+  real sliced run (2026-12-05) rolled back over one unreachable case *and* stamped all 14
+  reviews learned; the run log then read "No new reviews" for ten days while the team's
+  coaching was gone. Keep the coached rows after: the learner rewrites the notes each run, so
+  they're the only record of what the team said.
 - **Run both as a job of slices, never one cron call.** Pantheon kills a CLI cron process at
   120s (PHP limit, the whole run) and logs nothing. EM's learning + 30-case gate took ~6 min,
   so it died every night for two weeks while the cron events kept rescheduling, which looks
@@ -162,7 +171,7 @@ for a theme bug that surfaced here.
   select breakdowns for named company types.
 - **Releasing a year broke the test set, and nothing noticed for a week.** Undated test
   questions get the newest released year, so EM's 2025 figures (87%, 80%) failed once 2026
-  (88%, 81%) released, which also blocks nightly learning. Updating the test figures is
+  (88%, 81%) released, which also blocks learning. Updating the test figures is
   part of every release. Pin historical checks to a named year ("In 2015, …") and assert
   that year's source label, so they don't move.
 - **The survey-pick cap has to grow with the years loaded.** A cap of three made "how has
@@ -254,7 +263,8 @@ for a theme bug that surfaced here.
      that acts on them (search wording goes to screening), turns impossible steps into possible
      ones, and lists what it couldn't apply for the team on the report.
   3. *Naming a page doesn't make search find it.* One combined query buried "Deep Dive". The
-     screen returns `page_titles` a note names, fetched directly (ignore ®/™) and keyed into the cache.
+     screen returns `page_titles` a note names, fetched directly (ignore ®/™, and a trailing s
+     either way: coaching said "Magazines" for the page titled "Magazine") and keyed into the cache.
   4. *A fact in a note loses to "answer only from sources".* Team-stated facts are their own
      list, served as a citable source ("Enterprise Minnesota team"). A figure without a survey
      source passes only if it appears word for word in a cited page or fact.
