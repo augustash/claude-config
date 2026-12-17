@@ -63,7 +63,7 @@ no more. Open the file the moment a line looks relevant; that's the whole design
 - [Scroll reveals come from the centre](memory/preferences/reveal-from-centre.md) — staggering a grid, card row or tile wall as it scrolls into view
 - [Content width follows Apple](memory/preferences/content-width-apple.md) — "what's our content width?", or before capping a text column or a gallery/hero photo
 - [Design around sidebars](memory/preferences/design-around-sidebars.md) — before laying out a detail page or any two-column page with a narrow info column; Kaza's lean
-- [Buttons catch the light on hover](memory/preferences/button-light-hover.md) — before styling any button's hover or focus state, or reaching for an underline or darken; Kaza's lean
+- [Button hovers deepen the fill](memory/preferences/button-hover.md) — before styling any button's hover or focus state, or reaching for an underline or a glow; Kaza's lean
 - [Icons over words](memory/preferences/icons-over-words.md) — before labelling a control, state or action with a word; Kaza's lean, multilingual by nature
 - [Brand colours in admin UI](memory/preferences/brand-colours-in-admin-ui.md) — before colouring a widget or control editors use, or reaching for the admin theme's blue
 - [Unknown placement means a component](memory/preferences/unknown-placement-is-a-component.md) — before wiring content into a fixed spot in a display when the spec doesn't pin where it goes

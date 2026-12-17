@@ -18,7 +18,7 @@ the airport's navy reads as part of their product. It also keeps one palette to 
   `msp-gradient()` map), and copy the gradient stops **as compiled**: the Sass colour functions don't exist in a
   module's plain CSS. Declare them once as custom properties at the widget's root.
 - Hovers use the element's own brand colour, and filled buttons get the house hover
-  ([button-light-hover](button-light-hover.md)) over the gradient.
+  ([button-hover](button-hover.md)): the fill deepens.
 - An SVG `fill` can't take a CSS gradient: paint a lit round icon with the button's `border-radius: 50%` background
   and step the SVG ring aside.
 - Neutral greys (input borders, muted text) can stay the admin theme's, so the control still sits in the form.

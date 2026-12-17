@@ -62,8 +62,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   "what's our content width?", or before capping a text column or a gallery/hero photo
 - **Design around sidebars** — `vendor/augustash/claude-config/memory/preferences/design-around-sidebars.md`  
   before laying out a detail page or any two-column page with a narrow info column; Kaza's lean
-- **Buttons catch the light on hover** — `vendor/augustash/claude-config/memory/preferences/button-light-hover.md`  
-  before styling any button's hover or focus state, or reaching for an underline or darken; Kaza's lean
+- **Button hovers deepen the fill** — `vendor/augustash/claude-config/memory/preferences/button-hover.md`  
+  before styling any button's hover or focus state, or reaching for an underline or a glow; Kaza's lean
 - **Icons over words** — `vendor/augustash/claude-config/memory/preferences/icons-over-words.md`  
   before labelling a control, state or action with a word; Kaza's lean, multilingual by nature
 - **Brand colours in admin UI** — `vendor/augustash/claude-config/memory/preferences/brand-colours-in-admin-ui.md`  
