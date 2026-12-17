@@ -161,6 +161,10 @@ env file (Settings → API access), then `GetUserSites`, and `SubmitUrlBatch`
 (`ssl.bing.com/webmaster/api.svc/json`, 10,000 URLs a day). A www URL is accepted under the
 bare-domain site. Strip `utm_` parameters first. On DMX (2026-12-14) OpenAI cited
 magnum-dimensions.com in 78% of legacy answers to Gemini's 0%; 48 cited URLs were resubmitted.
+To see Bingbot work through them, keep the batch as its own watch file (one `group`, `since`
+the submit hour) and run `crawl.py` with a cf dir whose `CF_ZONE_ID` is the **old** domain's
+zone: crawl.py reads one zone, and the site's own watch never sees these requests. Three
+days after the DMX submit, Bingbot had fetched 6 of 48, all 301.
 
 **A new API account starts on its lowest rate limit.** A full round at 6 workers hit
 Perplexity's 429s on about 1 answer in 12 even with backoff. Finish it with
