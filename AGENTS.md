@@ -151,6 +151,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   a public-sector client asks whether they meet the requirement, or when reporting their accessibility standing
 - **ADA Title I: employers and unions** — `vendor/augustash/claude-config/memory/accessibility/ada-title-i-employment.md`  
   an employer or labor union asks what accessibility law requires of their site, or when reporting their standing
+- **Aim for AA, not AAA** — `vendor/augustash/claude-config/memory/accessibility/aa-not-aaa.md`  
+  before setting a contrast or accessibility target, or proposing a fix that only AAA would require
 
 ## Seo
 
