@@ -497,7 +497,10 @@ is work from a report."* Update the round's memory record instead.
   (`.claude/memory/records/<round>.md`): a new file each round, the earlier ones kept.
   **The year is tidied at its end, not round by round.** At the first round of a new
   year, roll the past year's records up (summarise, condense, remove what nobody will
-  reopen) and settle the form with the dev then. Until that pass, don't prune.
+  reopen) and settle the form with the dev then. The pass covers every client doc in
+  `.claude/docs/`: the records in `pom/` and the proposals we pitched outside a round
+  (`chatbot/`, `chat/` and the like), which are kept the same way. Until that pass, don't
+  prune.
 
   **The record is filed in the repo, even when it goes out from the Desktop.** On mhs
   (2026-12-07) a record was built straight to `~/Desktop/` and never committed; when the

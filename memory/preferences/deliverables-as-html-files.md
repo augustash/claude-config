@@ -48,8 +48,11 @@ WordPress check that `.claude/` isn't served.
 to send; the repo copy is the record. When the client sends back the filled-in copy, it **replaces**
 the original under the same name and is committed: one copy, holding their answers. The
 answered doc plus the appendix is then the brief the build starts from, with nothing to
-reconstruct. **Once the work is done, delete the folder** (Kaza, gif 2026-10-20). It was
-scaffolding for the build, and the code and git history carry what's left. Everything
+reconstruct. **Keep it for the year, like the maintenance records** (Kaza, mhs 2026-12-18,
+replacing gif 2026-10-20's "once the work is done, delete the folder"). Proposals we build
+and pitch separately (ent `chatbot/`, cfn `chat/`) and the maintenance records in `pom/` are
+one body of client paperwork: it stays until the first round of the new year, when the year
+is rolled up together (client-report §6). Everything
 below still holds for other deliverables: one-off reports and findings pages.
 
 **Not in the site repo either.** Kaza's rule, on atr 2026-08-26: *"I don't want
