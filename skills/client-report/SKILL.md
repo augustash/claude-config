@@ -484,20 +484,26 @@ is work from a report."* Update the round's memory record instead.
   to pick it up. Read the answers out of it (`data-approved`, `data-answer`, the typed
   replies), write it over the record under the same filename, and commit. Then remove
   the Desktop copies, both the one we sent and the one that came back. The repo holds
-  one update doc per project, git keeps the version we sent, and nothing is left
+  one doc per round, git keeps the version we sent, and nothing is left
   stranded on the Desktop (Kaza, sal 2026-10-22, replacing a separate
   `… - approved.html` beside the original).
 
-  **One record at a time: each round's replaces the last** (Kaza, atr 2026-10-21).
-  Before drafting, read the record already in `.claude/docs/pom/`, since it shows where
-  the site stood and what was promised. Carry forward what still applies: an open hold,
-  a *Next* item not yet done, an idea still unanswered. Drop what the round closed. Then
-  `git mv` the old file to the new month's name and write over it, so the folder never
-  grows a pile of stale records and git history keeps every version. One copy per
-  project, always: the newest round's record, approved or not. The same goes for the
-  round's memory record (`.claude/memory/records/`): write the new round, drop the old.
-  The idea is to carry over what's needed and clean up the rest, so maintenance never
-  piles up (Kaza, sal 2026-10-22).
+  **A year of records, one per round** (Kaza, mhs 2026-12-18, replacing one record at
+  a time). Each round's record is a new file under its own month's name; last month's
+  stays beside it. Before drafting, read the most recent record in `.claude/docs/pom/`,
+  since it shows where the site stood and what was promised. Carry forward what still
+  applies: an open hold, a *Next* item not yet done, an idea still unanswered. Drop
+  what the round closed. The same goes for the round's memory record
+  (`.claude/memory/records/<round>.md`): a new file each round, the earlier ones kept.
+  **The year is tidied at its end, not round by round.** At the first round of a new
+  year, roll the past year's records up (summarise, condense, remove what nobody will
+  reopen) and settle the form with the dev then. Until that pass, don't prune.
+
+  **The record is filed in the repo, even when it goes out from the Desktop.** On mhs
+  (2026-12-07) a record was built straight to `~/Desktop/` and never committed; when the
+  Desktop copy went, the only trace was the session transcript, and the doc had to be
+  rebuilt by replaying its edits. Write it into `.claude/docs/pom/` first and copy out
+  from there.
 
   **Another client's record is a reference, not a template** (Kaza, sal 2026-10-22). Docs
   lag this skill, since the rules move faster than any one record, so build from the
