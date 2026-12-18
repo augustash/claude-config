@@ -77,6 +77,15 @@ Shared test logic is best expressed as factory functions in a `helpers/` sibling
 
 ## Gotchas
 
+- **"tab crashed" partway through a suite is Chrome's back/forward cache.** Each page a suite
+  leaves stays alive in it, and with `--disable-gpu` every hero video or WebGL map renders in
+  software, so the tab dies about a dozen loads in. Every later assertion fails with it, so it
+  reads as a set of flaky tests downstream of one healthy one: the failing case passes alone,
+  and the crash always lands in the same case. Fixed in ddev-drupal 1.1.72
+  (`--disable-features=BackForwardCache` in all three Chrome arg lists of
+  `.ddev/config.selenium-standalone-chrome.yaml`). A project on an older ddev-drupal, or one with
+  the add-on installed directly, still has it. `/dev/shm` size and `--disable-dev-shm-usage`
+  were ruled out (DMX, 2026-12-18: 4 of 5 runs crashed without the flag, 0 of 5 with it).
 - **EU cookie banner overlays the submit button.** Nightwatch `.click()` fails on intercepted clicks. Inject a `display: none` stylesheet in `beforeEach` for `#sliding-popup, .cn-body, .eu-cookie-compliance-banner`.
 - **URL assertions should be structural.** Exo's filter encoding is base64+json — assert `urlContains('q=')` and `urlContains(expectedPath)`, never the full encoded value.
 - **Row-count assertions are fragile** against live content. Assert "list is present" or "at least one row" rather than specific counts or titles.
