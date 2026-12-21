@@ -196,6 +196,7 @@ no more. Open the file the moment a line looks relevant; that's the whole design
 - [Deploy hooks run alphabetically, not in file order](memory/drupal/deploy-hook-order.md) — chained deploy hooks that worked on dev misfire on live, where they all ran together
 - [Update-hook testing](memory/drupal/update-hook-testing.md) — when an update hook deserves an update-path test and when it doesn't
 - [Test tag/group convention](memory/drupal/test-tags.md) — `aai` vs `ar` umbrella tag + module sub-tag, and how to tell which a site is
+- [GTM pixel conversions stop after google_tag 2.1.0](memory/drupal/google-tag-gtm-event-order.md) — Meta or TikTok Purchase/ViewContent missing while the dataLayer is right; also any google_tag bump on a GTM-only container
 - [Cross-project patches](memory/drupal/patches.md) — index of reusable local .patch files and vetted remote URLs
 - [Pantheon's code log runs ahead of the build](memory/drupal/pantheon-build-lag.md) — a deploy or post-deploy script straight after a push reports success against the previous code
 - [Pantheon robots.txt](memory/drupal/pantheon-robots-txt.md) — custom disallow rules via Composer scaffold append

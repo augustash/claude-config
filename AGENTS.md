@@ -313,6 +313,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   when an update hook deserves an update-path test and when it doesn't
 - **Test tag/group convention** — `vendor/augustash/claude-config/memory/drupal/test-tags.md`  
   `aai` vs `ar` umbrella tag + module sub-tag, and how to tell which a site is
+- **GTM pixel conversions stop after google_tag 2.1.0** — `vendor/augustash/claude-config/memory/drupal/google-tag-gtm-event-order.md`  
+  Meta or TikTok Purchase/ViewContent missing while the dataLayer is right; also any google_tag bump on a GTM-only container
 - **Cross-project patches** — `vendor/augustash/claude-config/memory/drupal/patches.md`  
   index of reusable local .patch files and vetted remote URLs
 - **Pantheon's code log runs ahead of the build** — `vendor/augustash/claude-config/memory/drupal/pantheon-build-lag.md`  

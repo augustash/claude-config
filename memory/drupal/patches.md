@@ -28,6 +28,13 @@ Add an entry here **only** when a patch has proven useful in ≥2 projects. One-
 - **Source:** Backport of [drupal.org #3421202](https://www.drupal.org/project/drupal/issues/3421202).
 - **Suggest when:** The project is about to add or run Nightwatch tests AND is using (or about to install) `ddev/ddev-selenium-standalone-chrome`. See [nightwatch-testing.md](nightwatch-testing.md) for the full setup including this patch.
 
+### google_tag-2.1.0-gtm-event-order.patch
+
+- **Target:** `drupal/google_tag` 2.1.0 (`js/gtag.js`, `js/gtm.js`)
+- **What it fixes:** on a GTM-only container, page-load events (purchase, view_item) are queued ahead of `gtm.js`, so GTM pixel tags fire before their base code and fail silently. See [google-tag-gtm-event-order.md](google-tag-gtm-event-order.md).
+- **Source:** ours; not yet upstream. Conflicts with any other local patch to `js/gtag.js`, so fold it into that one.
+- **Suggest when:** a site is on google_tag ≥2.1.0 with a GTM-only container, or during an update round that bumps google_tag.
+
 ## Reference patches
 
 *(None vetted for cross-project promotion yet — most custom project patches are version-specific bug fixes. Candidates get added here after the second project proves the pattern.)*

@@ -1,0 +1,44 @@
+diff -ruN a/js/gtag.js b/js/gtag.js
+--- a/js/gtag.js
++++ b/js/gtag.js
+@@ -51,5 +51,23 @@
+   }
+ 
+   const events = config.events || [];
+-  events.forEach((event) => gtag('event', event.name, event.data));
++  const sendEvents = function () {
++    events.forEach((event) => gtag('event', event.name, event.data));
++  };
++
++  // GTM fires its page-load tags (pixel base codes that define fbq, ttq) on
++  // the gtm.js event, and handles the data layer in order. An event queued
++  // ahead of gtm.js reaches tags whose base code has not run yet, and they
++  // fail silently. Without a tag ID nothing pushes 'js' (which GTM also takes
++  // as a page load), so hand the events to gtm.js to send after its marker.
++  const gtmLayer = drupalSettings.gtm
++    ? window[drupalSettings.gtm.settings.data_layer || 'dataLayer']
++    : null;
++  const gtmStarted =
++    gtmLayer && gtmLayer.some((entry) => entry && entry.event === 'gtm.js');
++  if (events.length && gtmLayer && !gtmStarted && !hasTagId) {
++    window.googleTagPendingEvents = sendEvents;
++  } else {
++    sendEvents();
++  }
+ })(drupalSettings);
+diff -ruN a/js/gtm.js b/js/gtm.js
+--- a/js/gtm.js
++++ b/js/gtm.js
+@@ -10,6 +10,12 @@
+   const config = drupalSettings.gtm;
+ 
+   window[dl].push({ 'gtm.start': new Date().getTime(), event: 'gtm.js' });
++  // Events gtag.js held back until the page-load marker was queued.
++  if (typeof window.googleTagPendingEvents === 'function') {
++    const sendEvents = window.googleTagPendingEvents;
++    delete window.googleTagPendingEvents;
++    sendEvents();
++  }
+   const gtmSettings = config.settings;
+   if (gtmSettings.include_classes === true) {
+     // An empty allowlist blocks every tag, so only push non-empty lists.
