@@ -457,6 +457,10 @@ client has to act on, and a Horizon when the round turns up a rebuild. The round
 itself (updates, holds, verification) is [site-update](../site-update/SKILL.md)'s job;
 the record is this skill's.
 
+**"Record" is our word, not the client's.** To them it's their *monthly updates*: write "in
+January's monthly updates", never "in January's record", in anything a client reads (Kaza,
+mhs 2026-12-21).
+
 
 Every [site-update](../site-update/SKILL.md) round ends with one, not just the
 blocked ones. The page written for atr existed because the client had to *act* on
