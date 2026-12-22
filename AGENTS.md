@@ -323,6 +323,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   a deploy or post-deploy script straight after a push reports success against the previous code
 - **Pantheon robots.txt** — `vendor/augustash/claude-config/memory/drupal/pantheon-robots-txt.md`  
   custom disallow rules via Composer scaffold append
+- **PhotoSwipe from a CDN can take the whole page's JS down** — `vendor/augustash/claude-config/memory/drupal/photoswipe-cdn-kills-bundle.md`  
+  a page looks right but nothing responds, for a visitor on a VPN, blocker or strict privacy settings
 - **`%2e` in a path runs PHP on Pantheon** — `vendor/augustash/claude-config/memory/drupal/pantheon-encoded-dot-php.md`  
   `/index%2ephp/` links in cached menus, or a scanner reaching `settings%2ephp`; ddev won't reproduce it
 - **Favicon 404 cluster with the icons all present** — `vendor/augustash/claude-config/memory/drupal/favicon-docroot-icons.md`  
