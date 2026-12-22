@@ -1,6 +1,6 @@
 ---
 name: pantheon-encoded-dot-php
-description: On Pantheon, a path with the dot written as %2e runs PHP files directly and poisons cached links with /index%2ephp/; ddev can't reproduce it.
+description: On Pantheon, a path with the dot written as %2e runs PHP files directly and poisons cached links with /index%2ephp/; ddev can't reproduce it. Fixed by a guard at the top of settings.php.
 metadata:
   type: reference
 ---
@@ -33,8 +33,18 @@ or `index%2ephp` in the access log's top paths. Probe the exposure with
 `curl -o /dev/null -w '%{http_code}' https://<site>/sites/default/settings%2ephp` —
 anything but 403/404 means PHP ran.
 
-**The fix direction (not yet verified on Pantheon):** reject or redirect any request whose
-raw path contains `%2e`/`%2E` before Drupal builds anything — top of `settings.php`, or
-`drupal_cache_protection` so every site gets it — then clear render and page caches so the
-stored links go. Scope it wider than `index%2ephp`: the PHP-execution half is the security
-issue. Update this note once a fix is proven on dev.
+**Fix (proven on sisal's Pantheon dev, 2026-12-22):**
+[templates/drupal/settings-encoded-php-guard.php](../../templates/drupal/settings-encoded-php-guard.php)
+at the very top of `settings.php`, before any include. `/index%2ephp/x` goes to `/x` (301, or 308
+for a post), and any other disguised `.php` is a 404. After it, requesting the bad addresses no
+longer put bad links on the pages. Deploy, then `drush cr` and clear the edge, so links already
+cached go.
+
+- **It has to be settings.php, not a middleware.** When `settings.php` is itself the file asked
+  for, Drupal never starts, so no module runs.
+- **Plain `/sites/default/settings.php` ran too**, with no encoding: an empty 500 on live, and on
+  dev the fatal error with the file path. The guard answers that as well.
+- **It covers any encoding** (`settings.ph%70`), by comparing the path before and after decoding.
+- Any script that never loads `settings.php` is outside its reach.
+- For plain `.php` scanner probes, [login-wall-scanner-probes](login-wall-scanner-probes.md) has
+  a separate template; the two don't overlap.
