@@ -28,6 +28,13 @@ total_request_limit: 10            # per page view
 concurrency_throttle_limit: 2      # never more than 2 at once
 ```
 
+**The config doesn't hold without the patch** (`patches/quicklink-listen-once-per-page.patch`):
+the module starts a new listener, with its own limits, on every ajax attach. See the standard.
+
+On sisal (2026-12-22) this shape was 52 of 83 `max_children` hits in ten days, and one Mac
+Safari visitor filled all three appservers at once. WebKit has no link prefetch, so Quicklink
+falls back to `fetch()` there. A client report of "the site doesn't load" can be this.
+
 `url_patterns_to_ignore` is one pattern per line, matched as a substring of the full URL
 (`uri.includes(pattern)` in `quicklink_init.js`). Add a site's other uncacheable families there
 too, such as facet or sort query strings.
@@ -36,8 +43,10 @@ too, such as facet or sort query strings.
 (`no_load_when_session`, on by default), and that includes an anonymous session left behind
 by a status message or a logout redirect. A browser profile that has touched the site will
 show no prefetching at all, which looks like the fix working. Check that the values reach
-`drupalSettings.quicklink` with a cookieless `curl`. The throttling itself is the upstream
-quicklink library's job ([trust-contrib-tests](../preferences/trust-contrib-tests.md)).
+`drupalSettings.quicklink` with a cookieless `curl`. The seam we own is the
+number at once: hold each prefetch open in a Playwright route and count the overlap, as sisal's
+`tests/ui/prefetch-limit.spec.js` does. A `settings.local.php` that sets `prefetch_only_paths`
+makes any local count meaningless, so the test blanks it.
 
 Audit any site that has it: `grep drupal/quicklink composer.json`. Bursts like these also
 show in the [log-audit](../../skills/log-audit/SKILL.md) sweep once the crawler traffic is out

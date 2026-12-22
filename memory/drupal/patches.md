@@ -35,6 +35,13 @@ Add an entry here **only** when a patch has proven useful in ≥2 projects. One-
 - **Source:** ours; not yet upstream. Conflicts with any other local patch to `js/gtag.js`, so fold it into that one.
 - **Suggest when:** a site is on google_tag ≥2.1.0 with a GTM-only container, or during an update round that bumps google_tag.
 
+### quicklink-listen-once-per-page.patch
+
+- **Target:** `drupal/quicklink` 3.0.0 (`js/quicklink_init.js`)
+- **What it fixes:** each ajax attach starts another listener with its own limit and throttle, so the configured cap multiplies.
+- **Source:** ours; not yet upstream.
+- **Suggest when:** always, on a site running quicklink; it's part of the [quicklink-throttle](../standards/quicklink-throttle.md) standard.
+
 ## Reference patches
 
 *(None vetted for cross-project promotion yet — most custom project patches are version-specific bug fixes. Candidates get added here after the second project proves the pattern.)*

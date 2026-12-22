@@ -1,0 +1,15 @@
+--- a/js/quicklink_init.js
++++ b/js/quicklink_init.js
+@@ -4,6 +4,12 @@
+ 
+   Drupal.behaviors.quicklink = {
+     attach: function attachQuicklink(context, settings) {
++      // Once per page. Every listen() call counts its own limit and throttle, so
++      // attaching again for ajax content multiplied both.
++      if (context !== document) {
++        return;
++      }
++
+       var debug = settings.quicklink.debug;
+ 
+       function hydrateQuicklinkConfig() {
