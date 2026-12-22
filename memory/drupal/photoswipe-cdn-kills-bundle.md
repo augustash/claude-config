@@ -1,6 +1,6 @@
 ---
 name: photoswipe-cdn-kills-bundle
-description: photoswipe's enable_cdn loads from cdnjs and unpkg; a visitor whose VPN, DNS filter or blocker refuses those hosts loses every script bundled with the caption init, ajax and exo included.
+description: photoswipe's enable_cdn loads from cdnjs and unpkg; a visitor whose VPN, DNS filter or blocker refuses those hosts gets a blank page while the requests hang, or loses every script bundled with the caption init, ajax and exo included.
 metadata:
   type: reference
 ---
@@ -14,7 +14,14 @@ whatever sits beside it, so the rest of that bundle never runs. On sisal it came
 moved (2026-12-22). Nothing reaches the server logs. Reports come in as "broken on Safari with
 privacy settings"; blocking trackers or storage alone didn't reproduce it.
 
-**Reproduce:** abort every request to another host in Playwright, then use the page.
+**A host that hangs is worse than one that fails: the page never appears.** The module's
+stylesheets sit in the head, and `photoswipe_always_load_non_admin` puts them on every page. A
+VPN or filter that drops the request leaves the browser waiting: sisal's live pages showed
+nothing after 12 seconds, with no error. The report was "your site doesn't load on Safari for
+Mac or iPhone with my privacy settings", and the owner couldn't replicate it.
+
+**Reproduce both:** in a Playwright route, abort the outside hosts, then separately never answer
+them (`() => new Promise(() => {})`). Aborting alone hid the blank page for most of a day.
 
 **Fix:** serve it locally and set `photoswipe.settings:enable_cdn` to `false`. The
 `bower-asset` and `npm-asset` packages land in `vendor/`, where nothing serves them, until
