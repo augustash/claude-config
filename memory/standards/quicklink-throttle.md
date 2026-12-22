@@ -33,6 +33,12 @@ that arrive by ajax are then not prefetched, which is fine.
 links queue, so every link in view at the start gets through: 14 on a desktop menu page with
 the limit at 10. Don't chase that number or assert it in a test.
 
+**Closed dropdowns count as in view.** A menu hidden with `visibility` or `opacity` still has a
+box in the viewport, so every link in it is prefetched on every page. On wac (2026-12-22) that
+was 40 of the 46 links in view on the home page; excluding them took it from 44 prefetches on
+load to 6. Put the site's submenu links in `ignore_selectors` (wac: `.navigation.main .level-1 a`).
+It's matched with `elem.matches()`, so the selector has to end at the link itself.
+
 **How to apply:** site-update applies it each round, on every plan (see [[how-they-work]]).
 Skip any site that doesn't have the module enabled.
 
