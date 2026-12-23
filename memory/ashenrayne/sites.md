@@ -20,6 +20,8 @@ goes here, not into an August Ash file with an exception clause.
 | SU | `su` | syracuseutilities.com (WordPress) | Pantheon |
 | TELOS | `telos` | Telos (Drupal) | Pantheon `ar-telos` |
 
+**TELOS doesn't pay for updates, so it gets no rounds.** The other four do (Kaza, 2026-12-23).
+
 The code is the project's short name, upper-cased. Tests on these sites are tagged `ar` (see
 [[test-tags]]). When a site joins, add a row here and a key to the tracker below.
 
