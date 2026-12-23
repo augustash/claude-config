@@ -442,6 +442,8 @@ These files are authoritative and kept current by the team. Prefer conventions h
   a `bash -c` dies on "X: unbound variable" one line after you set X, or a script you just wrote 127s as not found
 - **ddev gulp's ddev/ddevWatch tasks die on an opaque JSON error** — `vendor/augustash/claude-config/memory/augustash/ddev-gulp-in-container.md`  
   a gulp task fails with "Unexpected token 'Y'... is not valid JSON" and nothing names ddev as the cause
+- **`db` can be another project's database** — `vendor/augustash/claude-config/memory/augustash/ddev-db-host-crosses-projects.md`  
+  before drush, wp-cli or tests right after a ddev restart or DB crash; also a wrong DB version, or functional tests failing at login
 - **ddev db pull guard** — `vendor/augustash/claude-config/memory/augustash/ddev-db-pull-guard.md`  
   hesitating to `ddev restart` in case the post-start pull clobbers your local database; it won't
 - **ddev-wordpress WP Engine gate** — `vendor/augustash/claude-config/memory/augustash/ddev-wordpress-wpengine-gate.md`  
